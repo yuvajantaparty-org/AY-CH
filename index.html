@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Open World 3D Drive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#91b9d5;font-family:Arial,sans-serif;touch-action:none}
+#hud{position:fixed;top:12px;left:12px;color:white;background:#111a;padding:10px 14px;border-radius:12px;font-weight:bold;z-index:5;text-shadow:1px 1px #000}
+#help{position:fixed;top:12px;right:12px;background:#111a;color:#fff;padding:9px 12px;border-radius:10px;font-size:12px;max-width:200px;z-index:5}
+#controls{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;z-index:8;pointer-events:none}
+.cluster{display:flex;gap:8px;flex-wrap:wrap;max-width:48%;pointer-events:auto}
+button{border:2px solid #ffffff88;background:#17202dcc;color:white;font-weight:bold;border-radius:14px;min-width:58px;height:58px;padding:7px;font-size:13px;touch-action:none;user-select:none}
+button:active{background:#388bdb}
+#rightBtns{display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}
+#rightBtns .row{display:flex;gap:8px}
+#notice{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);color:white;background:#000a;padding:8px 14px;border-radius:12px;z-index:6;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div id="hud">🚗 0 km/h<br><span id="mode">पैदल</span></div>
+<div id="help">मोबाइल: बटन दबाएँ<br>PC: WASD / Arrow Keys<br>E: कार में बैठें/उतरें<br>Space: ब्रेक • H: हॉर्न</div>
+<div id="notice">कार के पास जाकर E / ENTER दबाएँ</div>
+<div id="controls">
+  <div class="cluster" id="walkControls">
+    <button data-key="left">◀</button><button data-key="forward">▲</button><button data-key="back">▼</button><button data-key="right">▶</button>
+  </div>
+  <div id="rightBtns">
+    <div class="row"><button id="enter">ENTER<br>कार</button><button id="jump">JUMP</button><button id="horn">HORN</button></div>
+    <div class="row"><button data-key="brake">BRAKE</button><button data-key="gas">GAS</button><button data-key="reverse">REV</button><button data-key="handbrake">HAND<br>BRAKE</button></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x91b9d5);
+scene.fog = new THREE.Fog(0x91b9d5, 90, 360);
+const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.1, 800);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xddeeff,0x526044,2.0));
+const sun = new THREE.DirectionalLight(0xfff3dc,3.1); sun.position.set(-60,90,40); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+
+const mat=(color,roughness=.7,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const groundMat=mat(0x477b45), roadMat=mat(0x292d32), lineMat=mat(0xe9e3b5), buildingMats=[mat(0xb6a99b),mat(0x9daab4),mat(0xc9b9a0),mat(0x777d86)];
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(700,700),groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+function box(w,h,d,material,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function road(x,z,w,d){box(w,.08,d,roadMat,x,.04,z); if(w>d){for(let i=-w/2+5;i<w/2-4;i+=10)box(3,.09,.18,lineMat,x+i,.1,z)}else{for(let i=-d/2+5;i<d/2-4;i+=10)box(.18,.09,3,lineMat,x,.1,z)}}
+road(0,0,700,18);road(0,0,18,700);road(0,100,700,14);road(0,-100,700,14);road(100,0,14,700);road(-100,0,14,700);
+// sidewalks and buildings in city blocks
+for(let x=-280;x<=280;x+=35)for(let z=-280;z<=280;z+=35){
+ if(Math.abs(x)<22||Math.abs(z)<22||Math.abs(x-100)<12||Math.abs(z-100)<12||Math.abs(x+100)<12||Math.abs(z+100)<12)continue;
+ const w=18+Math.random()*10,d=18+Math.random()*10,h=8+Math.random()*38;
+ const b=box(w,h,d,buildingMats[Math.floor(Math.random()*buildingMats.length)],x,h/2,z);
+ if(Math.random()>.45){const roof=box(w*.7,1,d*.7,mat(0x555b60),x,h+.5,z)}
+ // small window strips on front
+ for(let yy=3;yy<h-2;yy+=4)box(w*.65,.9,.12,mat(0x5b91ad,.3,.25),x,yy,z-d/2-.08);
+}
+// trees around grassy areas
+const trunkMat=mat(0x65452d), leafMat=mat(0x28613a);
+for(let i=0;i<170;i++){let x=(Math.random()-.5)*600,z=(Math.random()-.5)*600;if(Math.abs(x%100)<22||Math.abs(z%100)<22)continue;
+box(.7,3,.7,trunkMat,x,1.5,z);
+const crown=new THREE.Mesh(new THREE.SphereGeometry(2.4,8,7),leafMat);crown.position.set(x,4,z);crown.castShadow=true;scene.add(crown);}
+// car assembly
+const car=new THREE.Group();scene.add(car);
+const paint=mat(0x123fba,.26,.65), glass=mat(0x172b3a,.18,.35), tire=mat(0x17191b,.95), rim=mat(0xbac2c9,.25,.8), lamp= new THREE.MeshStandardMaterial({color:0xfff5cb,emissive:0xffe8a0,emissiveIntensity:2});
+box(2.2,.65,4.5,paint,0,.75,0,car);
+box(1.75,.8,2.15,paint,0,1.35,-.35,car);
+box(1.58,.55,1.95,glass,0,1.55,-.35,car);
+box(.72,.35,.12,glass,-.48,1.52,-1.45,car);box(.72,.35,.12,glass,.48,1.52,-1.45,car);
+box(.72,.35,.12,glass,-.48,1.52,.72,car);box(.72,.35,.12,glass,.48,1.52,.72,car);
+box(.5,.18,.12,lamp,-.72,.85,-2.28,car);box(.5,.18,.12,lamp,.72,.85,-2.28,car);
+const redLamp=mat(0xff2020,.3,0);box(.45,.18,.12,redLamp,-.72,.85,2.28,car);box(.45,.18,.12,redLamp,.72,.85,2.28,car);
+const wheels=[];
+for(const x of [-1.12,1.12])for(const z of [-1.45,1.45]){
+ const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,20),tire);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.45,z);wheel.castShadow=true;car.add(wheel);wheels.push(wheel);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.3,12),rim);hub.rotation.z=Math.PI/2;hub.position.set(x,.45,z);car.add(hub);
+}
+const headL=new THREE.SpotLight(0xfff0c8,0,35,Math.PI/7,.5,1);headL.position.set(-.7,.9,-2.2);headL.target.position.set(-.7,.2,-15);car.add(headL);car.add(headL.target);
+const headR=headL.clone();headR.position.x=.7;headR.target.position.x=.7;car.add(headR);car.add(headR.target);
+
+// simple controllable character, stylized 3D human
+const person=new THREE.Group();scene.add(person);
+const skin=mat(0xb8794e), shirt=mat(0x2259a8), pants=mat(0x252b36), shoe=mat(0x151515);
+function sphere(r,m,x,y,z,parent){let o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+box(.55,.8,.32,shirt,0,1.15,0,person);sphere(.25,skin,0,1.75,0,person);
+box(.22,.65,.22,pants,-.17,.48,0,person);box(.22,.65,.22,pants,.17,.48,0,person);
+box(.24,.12,.3,shoe,-.17,.12,-.03,person);box(.24,.12,.3,shoe,.17,.12,-.03,person);
+box(.18,.65,.2,skin,-.4,1.15,0,person);box(.18,.65,.2,skin,.4,1.15,0,person);
+person.position.set(4,0,4);
+
+// state and simple driving
+let driving=false,speed=0,steer=0,walkYaw=0,jumpV=0,isJump=false,handBrake=false;
+const keys={};const held={};
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function pressed(k){return keys[k]||held[k]||false}
+function enterExit(){if(!driving){if(person.position.distanceTo(car.position)<5){driving=true;person.visible=false;notice.textContent='ड्राइविंग मोड: GAS / BRAKE / STEER';}}else{driving=false;person.visible=true;person.position.copy(car.position).add(new THREE.Vector3(2.5,0,0));person.rotation.y=car.rotation.y;speed=0;notice.textContent='पैदल मोड: कार के पास जाकर बैठें';}}
+document.getElementById('enter').onclick=enterExit;
+document.getElementById('jump').onclick=()=>{if(!driving&&!isJump){jumpV=7;isJump=true}};
+document.getElementById('horn').onclick=horn;
+const notice=document.getElementById('notice');
+function horn(){notice.textContent='📢 PAAAP! (हॉर्न)';setTimeout(()=>notice.textContent=driving?'ड्राइविंग मोड':'कार के पास जाकर E / ENTER दबाएँ',900);}
+document.querySelectorAll('button[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,e=>{held[k]=false}));});
+let prev=0;
+function update(dt){
+ if(keys.e){keys.e=false;enterExit()}
+ if(keys.h){keys.h=false;horn()}
+ if(driving){
+  const gas=pressed('w')||pressed('forward')||pressed('gas')||pressed('ArrowUp');
+  const rev=pressed('s')||pressed('back')||pressed('reverse')||pressed('ArrowDown');
+  const brake=pressed(' ')||pressed('brake')||pressed('handbrake');
+  const left=pressed('a')||pressed('left')||pressed('ArrowLeft'),right=pressed('d')||pressed('right')||pressed('ArrowRight');
+  if(gas)speed+=10*dt;if(rev)speed-=7*dt;
+  if(brake)speed*=Math.pow(pressed('handbrake')?0.04:0.12,dt);
+  if(!gas&&!rev&&!brake)speed*=Math.pow(.45,dt);
+  speed=THREE.MathUtils.clamp(speed,-12,38);
+  steer=THREE.MathUtils.damp(steer,(left?1:0)-(right?1:0),5,dt);
+  car.rotation.y+=steer*speed*.018*dt;
+  car.position.x+=Math.sin(car.rotation.y)*speed*dt;
+  car.position.z+=Math.cos(car.rotation.y)*speed*dt;
+  wheels.forEach(w=>w.rotation.x-=speed*dt*2.2);
+  headL.intensity=headR.intensity=pressed('l')?3:0;
+  person.position.copy(car.position);
+ }else{
+  const f=pressed('w')||pressed('forward')||pressed('ArrowUp'),b=pressed('s')||pressed('back')||pressed('ArrowDown');
+  const l=pressed('a')||pressed('left')||pressed('ArrowLeft'),r=pressed('d')||pressed('right')||pressed('ArrowRight');
+  let dir=new THREE.Vector3((r?1:0)-(l?1:0),0,(b?1:0)-(f?1:0));
+  if(dir.length()>0){dir.normalize();person.position.x+=dir.x*5*dt;person.position.z+=dir.z*5*dt;person.rotation.y=Math.atan2(dir.x,dir.z);}
+  if(isJump){person.position.y+=jumpV*dt;jumpV-=18*dt;if(person.position.y<=0){person.position.y=0;isJump=false;jumpV=0;}}
+ }
+ document.getElementById('hud').innerHTML='🚗 '+Math.round(Math.abs(speed)*3.6)+' km/h<br><span id="mode">'+(driving?'ड्राइविंग':'पैदल')+'</span>';
+}
+function cameraFollow(target,dt){
+ const offset=driving?new THREE.Vector3(0,5,10):new THREE.Vector3(0,4,7);
+ offset.applyAxisAngle(new THREE.Vector3(0,1,0),target.rotation.y);
+ const desired=target.position.clone().add(offset);
+ camera.position.lerp(desired,1-Math.pow(.001,dt));
+ const look=target.position.clone().add(new THREE.Vector3(0,1.4,0));camera.lookAt(look);
+}
+function animate(t){requestAnimationFrame(animate);let dt=Math.min((t-prev)/1000,.04)||0;prev=t;update(dt);cameraFollow(driving?car:person,dt);renderer.render(scene,camera)}
+camera.position.set(0,6,12);animate(0);
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
