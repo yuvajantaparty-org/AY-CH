@@ -1,115 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Mobile Battle Royale 3D</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ayaan 3D Game Studio</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#77a9ca;font-family:Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
-#lobby{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6vh 18px 5vh;background:linear-gradient(#071b39aa,#0c294022 48%,#06162ecc);color:white;text-align:center}
-#lobby h1{margin:1vh 0;color:#ffd34e;font-size:clamp(30px,8vw,60px);text-shadow:0 3px 5px #000;letter-spacing:2px}
-#lobby .sub{font-size:13px;text-shadow:0 2px 4px #000}
-#start{font-weight:900;font-size:22px;color:white;border:2px solid #ffe4a0;border-radius:12px;padding:16px 48px;background:linear-gradient(#ffcf4a,#b45b0e);box-shadow:0 7px 0 #60320b,0 0 24px #ffbd3b77;touch-action:manipulation}
-#lobby .bottom{font-size:12px;max-width:440px;text-shadow:0 2px 4px #000}
-#hud{position:fixed;top:env(safe-area-inset-top,10px);left:10px;z-index:4;display:none;color:white;background:#071521bb;border:1px solid #ffffff55;border-radius:10px;padding:8px 11px;font-size:13px;text-shadow:0 1px 2px #000}
-#message{position:fixed;top:18%;left:50%;transform:translateX(-50%);z-index:4;display:none;color:white;background:#071521aa;padding:8px 13px;border-radius:10px;font-size:13px;text-align:center;max-width:90%}
-#ui{position:fixed;inset:0;z-index:5;display:none;pointer-events:none}
-#joyBase{position:absolute;left:18px;bottom:calc(25px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:#101b2c66;border:2px solid #ffffff55;pointer-events:auto;touch-action:none}
-#joyKnob{position:absolute;left:38px;top:38px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#b9d3e7,#273f5a);border:2px solid #ffffffaa;box-shadow:0 3px 8px #0008}
-#lookArea{position:absolute;right:0;top:25%;width:52%;height:48%;pointer-events:auto;touch-action:none}
-#buttons{position:absolute;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:7px;pointer-events:auto}
-.btn{border:2px solid #ffffff88;border-radius:50%;background:radial-gradient(circle at 30% 20%,#71869b,#182638 68%,#07101b);color:white;font-weight:bold;font-size:16px;box-shadow:inset 0 3px 6px #ffffff33,0 4px 8px #0008;touch-action:manipulation;user-select:none}
-.btn:active,.btn.on{background:radial-gradient(circle at 30% 20%,#79b7ee,#13588b);transform:scale(.95)}
-.btn.small{font-size:11px;border-radius:15px}
-#fireBtn{background:radial-gradient(circle at 30% 20%,#ef9b55,#8b2715)}
-#exitBtn{position:absolute;right:12px;top:70px;width:44px;height:44px;border-radius:50%;pointer-events:auto}
-@media(min-width:800px){#joyBase{width:150px;height:150px}#lookArea{width:60%}}
+:root{--bg:#071019;--panel:#101d29;--panel2:#162636;--line:#26394a;--text:#eaf3fb;--muted:#91a6b8;--green:#21d38a;--blue:#46a8ff;--red:#ff657a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,Arial;overflow:hidden}
+button,input,select{font:inherit}button{border:1px solid var(--line);background:#1a2c3b;color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer}button:hover{border-color:var(--green)}button.primary{background:var(--green);border-color:var(--green);color:#04150e;font-weight:800}button.active{border-color:var(--green);background:#123b31}button:disabled{opacity:.45;cursor:not-allowed}
+.top{height:58px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#0b1620;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.3px;white-space:nowrap}.brand span{color:var(--green)}.top .spacer{flex:1}.status{font-size:11px;color:var(--muted)}
+.app{height:calc(100dvh - 58px);display:grid;grid-template-columns:230px minmax(0,1fr) 245px}
+.side{background:var(--panel);padding:12px;overflow:auto;border-right:1px solid var(--line)}.right{border-right:0;border-left:1px solid var(--line)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:8px 0 12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tabs button{text-align:left;font-size:12px;padding:10px 8px}
+.group{border-top:1px solid var(--line);padding:12px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.asset{min-height:68px;text-align:left;display:flex;flex-direction:column;gap:5px;justify-content:center}.asset b{font-size:12px}.asset small{font-size:10px;color:var(--muted)}
+.stage{position:relative;min-width:0;display:flex;flex-direction:column;background:#09131c}
+.toolbar{height:48px;display:flex;align-items:center;gap:7px;padding:7px 10px;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}
+.viewport{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 42%,#1c3440,#09131c 70%);overflow:hidden}
+#view{width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:12px;bottom:12px;padding:8px 10px;background:#08131bd9;border:1px solid #34505f;border-radius:8px;color:#c1d3df;font-size:11px;pointer-events:none}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#050b12e8;z-index:4;padding:18px}
+.overlay.show{display:flex}.lobby{width:min(720px,100%);text-align:center;background:linear-gradient(145deg,#162d3a,#09131d);border:1px solid #426075;border-radius:18px;padding:20px;box-shadow:0 20px 80px #0009}
+.lobby h1{font-size:clamp(24px,5vw,44px);margin:0}.lobby p{color:var(--muted)}
+.bigstart{font-size:20px;padding:14px 42px;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%;background:#08131c;color:var(--text);border:1px solid var(--line);padding:9px;border-radius:8px}
+.propname{font-weight:800;margin-bottom:6px}.muted{color:var(--muted);font-size:11px;line-height:1.5}.empty{color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:9px;font-size:12px}
+.itemrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-size:12px}
+.itemrow button{padding:5px 8px;font-size:11px}.bottom{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#fileInput{display:none}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e9fff5;color:#062217;padding:10px 16px;border-radius:10px;font-weight:700;z-index:20;display:none;max-width:90%;text-align:center}
+@media(max-width:850px){.app{grid-template-columns:155px minmax(0,1fr)}.right{display:none}.side{padding:8px}.tabs{grid-template-columns:1fr}.brand{font-size:13px}.top{gap:6px;padding:0 8px}.top button{padding:7px;font-size:11px}.status{display:none}}
+@media(max-width:520px){.app{grid-template-columns:118px minmax(0,1fr)}.asset{padding:7px 5px}.toolbar button{padding:7px;font-size:11px}.side{padding:6px}.tabs button{font-size:10px}.top .hide-mobile{display:none}}
 </style>
 </head>
 <body>
-<div id="lobby">
- <div><h1>BATTLE ROYALE</h1><div class="sub">3D ISLAND • AIR DROP • PARACHUTE • CARS</div></div>
- <div class="bottom">मोबाइल गेम कंट्रोल • टच जॉयस्टिक • कैमरा घुमाएँ • वाहन और साउंड</div>
- <button id="start">▶ START GAME</button>
- <div class="bottom">पहली बार गेम लोड होने के लिए इंटरनेट चालू रखें</div>
+<header class="top">
+  <div class="brand">AYAAN <span>3D</span> GAME STUDIO</div>
+  <span class="status" id="saveStatus">● Local project</span>
+  <div class="spacer"></div>
+  <button id="newBtn">New</button><button id="saveBtn">Save</button><button class="primary" id="exportBtn">Export ZIP</button>
+</header>
+<div class="app">
+  <aside class="side">
+    <h3>Studio tools</h3>
+    <div class="tabs">
+      <button class="active" data-tab="assets">＋ Add assets</button>
+      <button data-tab="scene">▦ Scene</button>
+      <button data-tab="character">♟ Character</button>
+      <button data-tab="vehicle">🚗 Vehicle</button>
+      <button data-tab="map">▤ Map</button>
+      <button data-tab="lobby">⌂ Lobby</button>
+    </div>
+    <div id="leftContent"></div>
+  </aside>
+  <main class="stage">
+    <div class="toolbar">
+      <button id="orbitBtn" class="active">Orbit</button>
+      <button id="resetView">Reset view</button>
+      <button id="playBtn" class="primary">▶ Play preview</button>
+      <button id="lobbyBtn">Lobby</button>
+      <button id="uploadBtn">＋ Upload 3D model</button>
+      <input id="fileInput" type="file" accept=".glb,.gltf,.obj,.stl,.png,.jpg,.jpeg">
+    </div>
+    <div class="viewport">
+      <canvas id="view"></canvas>
+      <div class="hint">Drag: rotate · Wheel/pinch: zoom · Tap object: select</div>
+      <div class="overlay" id="lobbyOverlay">
+        <div class="lobby">
+          <h1 id="lobbyTitle">MY BATTLE GAME</h1>
+          <p>YOUR GAME • YOUR WORLD • YOUR RULES</p>
+          <div style="font-size:64px;margin:12px">🧍 🚙</div>
+          <p id="lobbyInfo">Character and vehicle preview</p>
+          <button class="primary bigstart" id="startGame">▶ START</button>
+          <div class="bottom" style="justify-content:center"><button id="closeLobby">Back to editor</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <aside class="side right">
+    <h3>Inspector</h3>
+    <div id="inspector"><div class="empty">Select an object in the scene to edit its properties.</div></div>
+    <div class="group">
+      <h3>Project settings</h3>
+      <div class="field"><label>Game title</label><input id="gameTitle" value="My Battle Game" maxlength="40"></div>
+      <div class="field"><label>Graphics quality</label><select id="quality"><option>Balanced</option><option>High</option><option>Low (mobile)</option></select></div>
+      <p class="muted">Project files are kept on this device unless exported. This demo does not upload your files to a server.</p>
+    </div>
+  </aside>
 </div>
-<div id="hud">MODE: <span id="phase">LOBBY</span><br>ALT: <span id="alt">0</span><br>SPEED: <span id="speed">0</span> km/h<br>HP: 100</div>
-<div id="message">तैयार हो जाओ</div>
-<div id="ui">
- <div id="joyBase"><div id="joyKnob"></div></div>
- <div id="lookArea"></div>
- <div id="buttons">
-  <button class="btn" id="jumpBtn">⤴</button><button class="btn small" id="useBtn">USE</button><button class="btn" id="fireBtn">●</button>
-  <button class="btn small" id="runBtn">RUN</button><button class="btn small" id="carBtn">CAR</button><button class="btn" id="crouchBtn">▼</button>
-  <button class="btn small" id="hornBtn">HORN</button><button class="btn small" id="brakeBtn">BRAKE</button><button class="btn small" id="lightBtn">LIGHT</button>
- </div>
- <button class="btn" id="exitBtn">Ⅱ</button>
-</div>
+<div class="toast" id="toast"></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x88b9dc);scene.fog=new THREE.Fog(0x88b9dc,130,600);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,1000);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xd9efff,0x405339,2.2));let sun=new THREE.DirectionalLight(0xfff0d6,3);sun.position.set(-90,130,70);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-function addMesh(g,m,x,y,z,parent=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function box(w,h,d,m,x,y,z,parent=scene){return addMesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,parent)}
-// landscape / road grid
-box(1000,.1,1000,mat(0x477b43),0,-.1,0);
-const asphalt=mat(0x292d32),mark=mat(0xe7e0c5);
-function road(x,z,w,d){box(w,.13,d,asphalt,x,.02,z);if(w>d){for(let a=-w/2+7;a<w/2;a+=14)box(3,.14,.18,mark,x+a,.1,z)}else for(let a=-d/2+7;a<d/2;a+=14)box(.18,.14,3,mark,x,.1,z+a)}
-road(0,0,850,22);road(0,0,22,850);road(0,180,850,16);road(180,0,16,850);road(0,-180,850,16);road(-180,0,16,850);
-const buildingM=[mat(0xb7a99b),mat(0x9eafbb),mat(0xc8bca9),mat(0x7b8791)];
-for(let x=-360;x<=360;x+=42)for(let z=-360;z<=360;z+=42){if(Math.abs(x%180)<28||Math.abs(z%180)<28)continue;let h=9+Math.random()*35,w=18+Math.random()*15,d=18+Math.random()*15;box(w,h,d,buildingM[Math.floor(Math.random()*4)],x,h/2,z);for(let y=3;y<h;y+=4)box(1.5,1,.1,mat(0x5c91b0,.25,.3),x-w*.25,y,z-d/2-.06)}
-for(let i=0;i<200;i++){let x=(Math.random()-.5)*850,z=(Math.random()-.5)*850;if(Math.abs(x%180)<25||Math.abs(z%180)<25)continue;box(.55,3,.55,mat(0x65452c),x,1.5,z);addMesh(new THREE.SphereGeometry(2.1,9,8),mat(0x2d6339),x,4,z)}
-// car builder, player car and moving road traffic
-function makeCar(color){let g=new THREE.Group(),paint=mat(color,.24,.6),glass=mat(0x172b3a,.18,.3),rubber=mat(0x141619,.9),rim=mat(0xbac3c9,.25,.8);box(2.15,.65,4.45,paint,0,.72,0,g);box(1.72,.78,2.15,paint,0,1.35,-.3,g);box(1.55,.52,1.95,glass,0,1.55,-.3,g);let wheels=[];for(let x of [-1.1,1.1])for(let z of [-1.45,1.45]){let w=addMesh(new THREE.CylinderGeometry(.42,.42,.28,20),rubber,x,.42,z,g);w.rotation.z=Math.PI/2;wheels.push(w);let h=addMesh(new THREE.CylinderGeometry(.2,.2,.3,14),rim,x,.42,z,g);h.rotation.z=Math.PI/2;addMesh(new THREE.CylinderGeometry(.27,.27,.05,20),mat(0x969da3,.3,.8),x+Math.sign(x)*.15,.42,z,g)}box(.42,.16,.12,mat(0xfff2c0, .2),-.68,.82,-2.25,g);box(.42,.16,.12,mat(0xfff2c0,.2),.68,.82,-2.25,g);box(.42,.16,.12,mat(0xc52222),-.68,.82,2.25,g);box(.42,.16,.12,mat(0xc52222),.68,.82,2.25,g);return {g,wheels}}
-const playerCar=makeCar(0x1649b8);scene.add(playerCar.g);playerCar.g.position.set(5,0,8);
-let traffic=[];for(let i=0;i<9;i++){let c=makeCar([0xc12c25,0xd5d5d5,0x242a30,0x308a4b,0xb88b21][i%5]);scene.add(c.g);c.g.position.set(-380+i*85,0,i%2?180:-180);c.g.rotation.y=i%2?Math.PI:0;traffic.push({c,s:6+Math.random()*10,dir:i%2?1:-1})}
-// articulated human avatar with joints (replaceable with external GLB later)
-const avatar=new THREE.Group();scene.add(avatar);const skin=mat(0x986847),shirt=mat(0x263e5a),pants=mat(0x252b34),boots=mat(0x111419),hair=mat(0x201811);
-box(.58,.82,.32,shirt,0,1.28,0,avatar);addMesh(new THREE.SphereGeometry(.235,20,16),skin,0,1.91,0,avatar);addMesh(new THREE.SphereGeometry(.24,16,8),hair,0,2.04,.02,avatar);
-box(.1,.07,.035,mat(0x151515),-.08,1.95,-.22,avatar);box(.1,.07,.035,mat(0x151515),.08,1.95,-.22,avatar);
-function joint(x,y,z,len,r,m){let p=new THREE.Group();p.position.set(x,y,z);avatar.add(p);addMesh(new THREE.CapsuleGeometry(r,len*.72,5,10),m,0,-len*.42,0,p);return p}
-let armL=joint(-.38,1.62,0,.58,.12,shirt),armR=joint(.38,1.62,0,.58,.12,shirt),legL=joint(-.16,.93,0,.62,.15,pants),legR=joint(.16,.93,0,.62,.15,pants),shinL=joint(-.16,.34,0,.55,.12,pants),shinR=joint(.16,.34,0,.55,.12,pants);box(.23,.13,.34,boots,-.16,.1,-.08,avatar);box(.23,.13,.34,boots,.16,.1,-.08,avatar);
-// plane scene
-const plane=new THREE.Group();scene.add(plane);let pwhite=mat(0xd7dde2,.4,.4),pmetal=mat(0x9caab4,.35,.65),pdark=mat(0x26323a);box(3,1.2,20,pwhite,0,0,0,plane);box(29,.35,4,pmetal,0,-.2,-1,plane);box(8,.3,3,pwhite,0,.3,7,plane);box(1,.3,4,pmetal,0,.9,8,plane);for(let x of [-5,5]){let eng=addMesh(new THREE.CylinderGeometry(.55,.55,1.5,16),pdark,x,-.4,-2,plane);eng.rotation.z=Math.PI/2}plane.position.set(0,90,0);plane.rotation.y=Math.PI/2;
-// canopy
-const parachute=new THREE.Group();scene.add(parachute);addMesh(new THREE.SphereGeometry(5,24,12,0,Math.PI*2,0,Math.PI/2),mat(0xd8402e),0,9,0,parachute);for(let x of [-2,-1,0,1,2]){let cord=addMesh(new THREE.CylinderGeometry(.025,.025,8,6),mat(0xffffff),x,4,0,parachute)}parachute.visible=false;
-// loot marker and small gun shape
-const loot=new THREE.Group();scene.add(loot);box(.14,.16,.8,mat(0x25282b,.4,.6),0,.35,0,loot);box(.12,.28,.2,mat(0x49372a),0,.12,.18,loot);loot.position.set(9,.1,5);
-let phase='LOBBY',yaw=0,pitch=.15,fall=0,walkT=0,carMode=false,carSpeed=0,jumpV=0,jumping=false,crouch=false,run=false,lootTaken=false;
-const keyboard={},buttons={};addEventListener('keydown',e=>{keyboard[e.key.toLowerCase()]=true;if(e.key===' ')e.preventDefault()});addEventListener('keyup',e=>keyboard[e.key.toLowerCase()]=false);
-function pressed(k){return keyboard[k]||buttons[k]}
-let audioCtx;
-function sound(freq,dur=.2,type='sine',vol=.13){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
-function showMsg(t){document.getElementById('message').textContent=t}
-function startGame(){if(phase!=='LOBBY')return;try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}document.getElementById('lobby').style.display='none';document.getElementById('ui').style.display='block';document.getElementById('hud').style.display='block';phase='PLANE';avatar.position.set(0,89,0);plane.position.set(0,90,0);showMsg('PLANE • E या USE दबाकर जंप करें');sound(90,1,'sawtooth',.16)}
-document.getElementById('start').addEventListener('click',startGame);document.getElementById('start').addEventListener('touchend',e=>{e.preventDefault();startGame()});
-function useAction(){if(phase==='PLANE'){phase='FREEFALL';fall=1;avatar.position.copy(plane.position);avatar.position.y-=2;showMsg('FREE FALL • पैराशूट अपने आप खुलेगा');sound(520,.25)}else if(phase==='LANDED'&&!carMode&&avatar.position.distanceTo(playerCar.g.position)<5){carMode=true;avatar.visible=false;showMsg('कार में बैठे • GAS / BRAKE / STEER');sound(220,.2)}else if(carMode){carMode=false;avatar.visible=true;avatar.position.copy(playerCar.g.position);avatar.position.x+=2.5;carSpeed=0;showMsg('कार से उतरे');sound(180,.2)}else if(!lootTaken&&avatar.position.distanceTo(loot.position)<4){lootTaken=true;loot.visible=false;showMsg('ITEM PICKED UP');sound(720,.16)}}
-document.getElementById('useBtn').onclick=useAction;document.getElementById('carBtn').onclick=useAction;
-document.getElementById('jumpBtn').onclick=()=>{if(phase==='PLANE')useAction();else if(phase==='LANDED'&&!jumping){jumpV=7;jumping=true;sound(300,.12)}};
-document.getElementById('fireBtn').onclick=()=>{if(phase==='LANDED'){sound(110,.1,'square',.1);showMsg('FIRE SOUND / GAME ACTION')}};document.getElementById('hornBtn').onclick=()=>{sound(380,.4,'sawtooth',.2);setTimeout(()=>sound(310,.35,'sawtooth',.16),150);showMsg('HORN')};document.getElementById('brakeBtn').onclick=()=>{carSpeed*=.3;sound(180,.12)};document.getElementById('lightBtn').onclick=()=>{showMsg('LIGHT TOGGLE DEMO');sound(650,.08)};
-document.getElementById('runBtn').onclick=()=>{run=!run;document.getElementById('runBtn').classList.toggle('on',run)};
-document.getElementById('crouchBtn').onclick=()=>{crouch=!crouch;avatar.scale.y=crouch?.72:1;showMsg(crouch?'CROUCH':'STAND')};
-document.getElementById('exitBtn').onclick=()=>{phase='PAUSED';showMsg('PAUSED — reload page to restart')};
-document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();buttons[k]=true;b.classList.add('on')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{buttons[k]=false;b.classList.remove('on')}))});
-// virtual joystick
-const base=document.getElementById('joyBase'),knob=document.getElementById('joyKnob');let joyId=null,joyX=0,joyY=0;
-base.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;base.setPointerCapture(joyId);moveJoy(e)});base.addEventListener('pointermove',e=>{if(e.pointerId===joyId)moveJoy(e)});function moveJoy(e){let r=base.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=43,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max}joyX=dx/max;joyY=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`;buttons.forward=joyY<-.25;buttons.back=joyY>.25;buttons.left=joyX<-.25;buttons.right=joyX>.25}
-function releaseJoy(){joyId=null;joyX=joyY=0;knob.style.transform='';buttons.forward=buttons.back=buttons.left=buttons.right=false}base.addEventListener('pointerup',releaseJoy);base.addEventListener('pointercancel',releaseJoy);
-// right-side drag rotates camera view
-const look=document.getElementById('lookArea');let lookId=null,lastX=0,lastY=0;look.addEventListener('pointerdown',e=>{lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;look.setPointerCapture(lookId)});look.addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.006;pitch=THREE.MathUtils.clamp(pitch+dy*.004,-.25,.8)});look.addEventListener('pointerup',()=>lookId=null);look.addEventListener('pointercancel',()=>lookId=null);
-let last=0;
-function update(dt){if(keyboard.e){keyboard.e=false;useAction()}if(phase==='PLANE'){plane.position.x+=dt*15;avatar.position.copy(plane.position);avatar.position.y-=1.8;if(plane.position.x>130){plane.position.x=-130;avatar.position.x=-130}}
-if(phase==='FREEFALL'){avatar.position.y-=dt*(fall+2);fall+=dt*2;avatar.position.x+=Math.sin(yaw)*dt*3;if(avatar.position.y<45){phase='PARACHUTE';fall=3;parachute.visible=true;parachute.position.copy(avatar.position);sound(650,.35);showMsg('PARACHUTE OPEN')}}
-if(phase==='PARACHUTE'){avatar.position.y-=dt*fall;parachute.position.copy(avatar.position);parachute.position.y+=9;if(avatar.position.y<1){avatar.position.y=0;parachute.visible=false;phase='LANDED';showMsg('LANDED • Island explore करो');sound(280,.3)}}
-if(phase==='LANDED'){if(carMode){let gas=pressed('gas')||pressed('forward')||pressed('w'),rev=pressed('reverse')||pressed('back')||pressed('s'),br=pressed('brake')||pressed(' '),hand=pressed('hand');if(gas)carSpeed+=12*dt;if(rev)carSpeed-=7*dt;if(br||hand)carSpeed*=Math.pow(hand?.04:.12,dt);if(!gas&&!rev&&!br&&!hand)carSpeed*=Math.pow(.5,dt);carSpeed=THREE.MathUtils.clamp(carSpeed,-12,36);let turn=(pressed('left')||pressed('a')?-1:0)+(pressed('right')||pressed('d')?1:0);playerCar.g.rotation.y+=turn*carSpeed*.014*dt;playerCar.g.position.x+=Math.sin(playerCar.g.rotation.y)*carSpeed*dt;playerCar.g.position.z+=Math.cos(playerCar.g.rotation.y)*carSpeed*dt;playerCar.wheels.forEach(w=>w.rotation.x-=carSpeed*dt*2);avatar.position.copy(playerCar.g.position)}else{let f=pressed('forward')||pressed('w'),b=pressed('back')||pressed('s'),l=pressed('left')||pressed('a'),r=pressed('right')||pressed('d');let dir=new THREE.Vector3((r?1:0)-(l?1:0),0,(b?1:0)-(f?1:0));if(dir.length()>0){dir.normalize();dir.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);avatar.position.addScaledVector(dir,(run?7:4)*dt);avatar.rotation.y=Math.atan2(dir.x,dir.z);walkT+=dt*10;armL.rotation.x=Math.sin(walkT)*.65;armR.rotation.x=-Math.sin(walkT)*.65;legL.rotation.x=-Math.sin(walkT)*.7;legR.rotation.x=Math.sin(walkT)*.7;shinL.rotation.x=Math.max(0,Math.sin(walkT))*.45;shinR.rotation.x=Math.max(0,-Math.sin(walkT))*.45;soundStep(dt)}else{armL.rotation.x=armR.rotation.x=legL.rotation.x=legR.rotation.x=0}if(jumping){avatar.position.y+=jumpV*dt;jumpV-=18*dt;if(avatar.position.y<=0){avatar.position.y=0;jumping=false}}}}
-for(let t of traffic){t.c.g.position.x+=t.s*t.dir*dt;if(t.c.g.position.x>420)t.c.g.position.x=-420;if(t.c.g.position.x<-420)t.c.g.position.x=420}
-document.getElementById('phase').textContent=phase;document.getElementById('alt').textContent=Math.max(0,Math.round(avatar.position.y*10));document.getElementById('speed').textContent=Math.round(Math.abs(carSpeed)*3.6)}
-let stepTimer=0;function soundStep(dt){stepTimer+=dt;if(stepTimer>.42){stepTimer=0;sound(90,.045,'triangle',.035)}}
-function follow(target,dt){let offset=new THREE.Vector3(0,5,10);offset.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);if(phase==='PLANE'||phase==='FREEFALL'||phase==='PARACHUTE')offset.y=9;camera.position.lerp(target.position.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target.position.x,target.position.y+1.35,target.position.z)}
-function loop(t){requestAnimationFrame(loop);let dt=Math.min((t-last)/1000,.04)||0;last=t;update(dt);if(phase!=='LOBBY'&&phase!=='PAUSED')follow(carMode?playerCar.g:avatar,dt);renderer.render(scene,camera)}camera.position.set(0,5,18);loop(0);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script></body></html>
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { OBJLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/OBJLoader.js';
+import { STLLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/STLLoader.js';
+
+const $=s=>document.querySelector(s), canvas=$('#view');
+let scene,camera,renderer,root,selected=null,objects=[],mode='assets',playing=false,vehicle=null,character=null;
+let yaw=.65,pitch=.32,distance=11,drag=null,projectTitle='My Battle Game';
+const loader=new GLTFLoader();
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+function init(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1721);scene.fog=new THREE.Fog(0x0b1721,24,65);
+ camera=new THREE.PerspectiveCamera(55,1,.1,200);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;
+ scene.add(new THREE.HemisphereLight(0xcdeaff,0x344052,2));
+ const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(7,12,6);sun.castShadow=true;scene.add(sun);
+ root=new THREE.Group();scene.add(root);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0x263d36,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;root.add(ground);
+ const grid=new THREE.GridHelper(80,40,0x55756a,0x365044);grid.position.y=.015;root.add(grid);
+ addAsset('character');addAsset('car');addAsset('tree');addAsset('house');
+ window.addEventListener('resize',resize);resize();animate();
+}
+function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
+function cameraUpdate(){camera.position.set(Math.sin(yaw)*Math.cos(pitch)*distance,Math.sin(pitch)*distance+2,Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(0,1,0)}
+function mat(color,rough=0.8,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
+function makeCharacter(){
+ const g=new THREE.Group(),skin=mat(0xc88f6b),shirt=mat(0x1e6b56),pants=mat(0x202b3b),shoe=mat(0x111820);
+ function box(w,h,d,m,x,y,z){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o}
+ function sphere(r,m,x,y,z,sx=1,sy=1,sz=1){let o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o}
+ box(.48,.72,.27,shirt,0,1.35,0);sphere(.23,skin,0,1.91,0,1,1.12,.95);
+ box(.18,.7,.2,pants,-.15,.62,0);box(.18,.7,.2,pants,.15,.62,0);
+ box(.2,.13,.31,shoe,-.15,.12,.04);box(.2,.13,.31,shoe,.15,.12,.04);
+ box(.17,.65,.18,shirt,-.36,1.35,0);box(.17,.65,.18,shirt,.36,1.35,0);
+ sphere(.045,skin,-.36,1.0,0);sphere(.045,skin,.36,1.0,0);
+ // neck and simple facial details
+ box(.13,.13,.13,skin,0,1.79,0);
+ sphere(.025,mat(0x171717),-.08,1.94,.205);sphere(.025,mat(0x171717),.08,1.94,.205);
+ return g;
+}
+function makeCar(){
+ const g=new THREE.Group(),body=mat(0x1685d4,.35,.45),glass=mat(0x142b3a,.2,.3),rubber=mat(0x101318);
+ let b=new THREE.Mesh(new THREE.BoxGeometry(2.1,.55,3.6),body);b.position.y=.75;b.castShadow=true;g.add(b);
+ let cabin=new THREE.Mesh(new THREE.BoxGeometry(1.65,.65,1.75),glass);cabin.position.set(0,1.3,-.15);cabin.castShadow=true;g.add(cabin);
+ for(let x of [-1,1])for(let z of [-1.2,1.2]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,20),rubber);w.rotation.z=Math.PI/2;w.position.set(x, .43,z);w.castShadow=true;g.add(w)}
+ return g;
+}
+function addAsset(type){
+ let obj,name;
+ if(type==='character'){obj=makeCharacter();name='Player Character';character=obj}
+ else if(type==='car'){obj=makeCar();obj.position.set(3,0,1);name='Sports Car';vehicle=obj}
+ else if(type==='tree'){obj=new THREE.Group();let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.22,1.5,10),mat(0x704629));trunk.position.y=.75;obj.add(trunk);let crown=new THREE.Mesh(new THREE.ConeGeometry(.9,2.2,10),mat(0x21824c));crown.position.y=2.35;obj.add(crown);name='Tree';obj.position.set(-3,0,-2)}
+ else if(type==='house'){obj=new THREE.Group();let base=new THREE.Mesh(new THREE.BoxGeometry(3,2,3),mat(0xb8a17b));base.position.y=1;obj.add(base);let roof=new THREE.Mesh(new THREE.ConeGeometry(2.4,1.4,4),mat(0x743e35));roof.rotation.y=Math.PI/4;roof.position.y=2.7;obj.add(roof);name='House';obj.position.set(-4,0,3)}
+ else if(type==='rock'){obj=new THREE.Mesh(new THREE.DodecahedronGeometry(.8,1),mat(0x69737b));obj.position.set(2,.5,-3);name='Rock'}
+ else if(type==='crate'){obj=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),mat(0x9a6a32));obj.position.set(0,.5,-3);name='Crate'}
+ else if(type==='weapon'){obj=new THREE.Group();let a=new THREE.Mesh(new THREE.BoxGeometry(.15,.15,1.1),mat(0x252d33));a.rotation.x=.1;obj.add(a);let grip=new THREE.Mesh(new THREE.BoxGeometry(.13,.35,.2),mat(0x65452e));grip.position.set(0,-.2,.25);obj.add(grip);obj.position.set(1,1.2,0);name='Game Prop'}
+ if(!obj)return;
+ obj.userData.name=name;obj.userData.type=type;obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});root.add(obj);objects.push(obj);select(obj);renderLeft();return obj;
+}
+function select(obj){selected=obj;$('#inspector').innerHTML='';if(!obj){$('#inspector').innerHTML='<div class="empty">Select an object in the scene to edit its properties.</div>';return}
+ const d=document.createElement('div');d.innerHTML=`<div class="propname">${obj.userData.name||'Imported model'}</div><div class="field"><label>Position X</label><input id="px" type="number" step=".1" value="${obj.position.x.toFixed(1)}"></div><div class="field"><label>Position Z</label><input id="pz" type="number" step=".1" value="${obj.position.z.toFixed(1)}"></div><div class="field"><label>Scale</label><input id="sc" type="number" min=".1" max="8" step=".1" value="${obj.scale.x.toFixed(1)}"></div><div class="field"><label>Rotation Y</label><input id="rot" type="number" step="5" value="${THREE.MathUtils.radToDeg(obj.rotation.y).toFixed(0)}"></div><div class="bottom"><button id="duplicate">Duplicate</button><button id="delete" style="border-color:#814454">Delete</button></div>`;
+ $('#inspector').append(d);
+ for(const [id,fn] of [['px',v=>obj.position.x=v],['pz',v=>obj.position.z=v],['sc',v=>obj.scale.setScalar(Math.max(.1,v))],['rot',v=>obj.rotation.y=THREE.MathUtils.degToRad(v)]])$('#'+id).addEventListener('input',e=>{fn(Number(e.target.value));});
+ $('#duplicate').onclick=()=>{const c=obj.clone(true);c.position.x+=1;c.userData={...obj.userData};root.add(c);objects.push(c);select(c);renderLeft()};
+ $('#delete').onclick=()=>{root.remove(obj);objects=objects.filter(x=>x!==obj);if(obj===character)character=null;if(obj===vehicle)vehicle=null;select(null);renderLeft()};
+ renderLeft();
+}
+function renderLeft(){
+ const host=$('#leftContent');host.innerHTML='';
+ const section=(title,html)=>{let s=document.createElement('div');s.className='group';s.innerHTML=`<h3>${title}</h3>${html}`;host.append(s)};
+ if(mode==='assets'){
+ section('Add to your world',`<div class="grid2"><button class="asset" data-add="character">🧍 <b>Character</b><small>Game player</small></button><button class="asset" data-add="car">🚙 <b>Vehicle</b><small>Driveable demo car</small></button><button class="asset" data-add="tree">🌲 <b>Tree</b><small>Environment</small></button><button class="asset" data-add="house">🏠 <b>House</b><small>Building</small></button><button class="asset" data-add="rock">🪨 <b>Rock</b><small>Prop</small></button><button class="asset" data-add="crate">📦 <b>Crate</b><small>Prop</small></button><button class="asset" data-add="weapon">🎮 <b>Weapon prop</b><small>Visual game asset</small></button></div>`);
+ section('Import your own model',`<p class="muted">GLB/GLTF मॉडल अपलोड करें। OBJ और STL भी इम्पोर्ट हो सकते हैं। फोटो केवल reference image के रूप में उपलब्ध है, उससे अपने आप 3D मॉडल नहीं बनेगा।</p><button id="leftUpload">＋ Choose 3D file</button>`);
+ }else if(mode==='scene'){
+ section('Scene objects',objects.length?objects.map((o,i)=>`<div class="itemrow"><span>${o.userData.name||'Model '+(i+1)}</span><button data-select="${i}">Select</button></div>`).join(''):'<div class="empty">No objects</div>');
+ section('Scene actions',`<button id="clearScene">Clear scene</button>`);
+ }else if(mode==='character'){
+ section('Character setup',`<p class="muted">डेमो कैरेक्टर को चुनें या अपना rigged GLB मॉडल अपलोड करें।</p><button id="addChar">＋ Add character</button><button id="uploadChar">Upload character model</button><div class="field"><label>Outfit colour</label><input type="color" id="charColor" value="#1e6b56"></div><p class="muted">Custom animations के लिए rigged model और compatible animation clips चाहिए।</p>`);
+ }else if(mode==='vehicle'){
+ section('Vehicle setup',`<button id="addCar">＋ Add vehicle</button><button id="uploadCar">Upload vehicle model</button><div class="field"><label>Vehicle body colour</label><input type="color" id="carColor" value="#1685d4"></div><p class="muted">इस prototype में गाड़ी 3D prop है; full driving physics अगली development stage में जोड़ी जाएगी।</p>`);
+ }else if(mode==='map'){
+ section('Map builder',`<button id="addTree">＋ Tree</button><button id="addHouse">＋ House</button><button id="addRock">＋ Rock</button><div class="field"><label>Ground colour</label><input type="color" id="groundColor" value="#263d36"></div><p class="muted">ऑब्जेक्ट चुनकर Inspector में position और scale बदलें।</p>`);
+ }else if(mode==='lobby'){
+ section('Lobby settings',`<div class="field"><label>Lobby title</label><input id="lobbyName" value="${escapeHtml(projectTitle)}"></div><button id="showLobby">Open lobby preview</button><p class="muted">Lobby preview में आपके गेम का नाम और Start बटन दिखेगा।</p>`);
+ }
+ host.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addAsset(b.dataset.add));
+ host.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>select(objects[+b.dataset.select]));
+ const bind=(id,fn)=>{const el=$('#'+id);if(el)el.onclick=fn};
+ bind('leftUpload',()=>$('#fileInput').click());bind('addChar',()=>addAsset('character'));bind('uploadChar',()=>$('#fileInput').click());
+ bind('addCar',()=>addAsset('car'));bind('uploadCar',()=>$('#fileInput').click());
+ bind('addTree',()=>addAsset('tree'));bind('addHouse',()=>addAsset('house'));bind('addRock',()=>addAsset('rock'));
+ bind('clearScene',()=>{objects.forEach(o=>root.remove(o));objects=[];character=vehicle=null;select(null);renderLeft()});
+ bind('showLobby',openLobby);
+ const cc=$('#charColor');if(cc)cc.oninput=()=>{if(character)character.traverse(o=>{if(o.isMesh&&o.material.color&&o.geometry.type==='BoxGeometry')o.material.color.set(cc.value)})};
+ const vc=$('#carColor');if(vc)vc.oninput=()=>{if(vehicle)vehicle.traverse(o=>{if(o.isMesh&&o.material.color&&o.material.metalness>.1)o.material.color.set(vc.value)})};
+ const gc=$('#groundColor');if(gc)gc.oninput=()=>root.children[0].material.color.set(gc.value);
+ const ln=$('#lobbyName');if(ln)ln.oninput=()=>{projectTitle=ln.value;$('#gameTitle').value=ln.value};
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setTab(t){mode=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));renderLeft()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function openLobby(){projectTitle=$('#gameTitle').value||'My Battle Game';$('#lobbyTitle').textContent=projectTitle.toUpperCase();$('#lobbyInfo').textContent=`${objects.length} scene objects · Character ${character?'ready':'not added'} · Vehicle ${vehicle?'ready':'not added'}`;$('#lobbyOverlay').classList.add('show')}
+$('#lobbyBtn').onclick=openLobby;$('#closeLobby').onclick=()=>$('#lobbyOverlay').classList.remove('show');$('#startGame').onclick=()=>{playing=true;$('#lobbyOverlay').classList.remove('show');toast('Preview started — use drag to look around')};
+$('#playBtn').onclick=()=>{playing=!playing;$('#playBtn').textContent=playing?'■ Stop preview':'▶ Play preview';toast(playing?'Preview mode started':'Preview stopped')};
+$('#gameTitle').oninput=e=>projectTitle=e.target.value;
+$('#resetView').onclick=()=>{yaw=.65;pitch=.32;distance=11;cameraUpdate()};
+$('#orbitBtn').onclick=()=>toast('Orbit camera is active');
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;yaw-=dx*.008;pitch=Math.max(-.1,Math.min(1.2,pitch+dy*.006));drag={x:e.clientX,y:e.clientY};cameraUpdate()});
+canvas.addEventListener('pointerup',()=>drag=null);
+canvas.addEventListener('wheel',e=>{distance=Math.max(4,Math.min(35,distance+e.deltaY*.012));cameraUpdate()},{passive:true});
+function animate(){requestAnimationFrame(animate);cameraUpdate();renderer.render(scene,camera)}
+function loadModel(file){
+ const url=URL.createObjectURL(file),ext=file.name.split('.').pop().toLowerCase();
+ const done=obj=>{obj.position.set(0,0,0);obj.userData.name=file.name;obj.userData.type='imported';let box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),max=Math.max(size.x,size.y,size.z);if(max>0)obj.scale.multiplyScalar(3/max);box.setFromObject(obj);obj.position.y-=box.min.y;obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material)o.material.side=THREE.DoubleSide}});root.add(obj);objects.push(obj);select(obj);toast('3D model imported: '+file.name);setTab('scene');URL.revokeObjectURL(url)};
+ if(ext==='glb'||ext==='gltf')loader.load(url,g=>done(g.scene),undefined,e=>toast('Model load failed'));
+ else if(ext==='obj')new OBJLoader().load(url,done,undefined,()=>toast('OBJ load failed'));
+ else if(ext==='stl')new STLLoader().load(url,g=>{let m=new THREE.Mesh(g,mat(0x9baab4));done(m)},undefined,()=>toast('STL load failed'));
+ else if(['png','jpg','jpeg'].includes(ext))toast('Image selected as reference only. It cannot automatically become a 3D character.');
+ else toast('Unsupported file type');
+}
+$('#uploadBtn').onclick=()=>$('#fileInput').click();
+$('#fileInput').onchange=e=>{const f=e.target.files[0];if(f)loadModel(f);e.target.value=''};
+function serialise(){return {format:'Ayaan 3D Game Studio Project',version:1,title:projectTitle,objects:objects.map(o=>({name:o.userData.name,type:o.userData.type,position:o.position.toArray(),rotation:o.rotation.toArray(),scale:o.scale.toArray()})),note:'Imported model binary files are not embedded in this simple project JSON. Keep original GLB/GLTF files with the project.'}}
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('#saveBtn').onclick=()=>{download((projectTitle||'game').replace(/[^a-z0-9_-]/gi,'_')+'.json',new Blob([JSON.stringify(serialise(),null,2)],{type:'application/json'}));$('#saveStatus').textContent='● Exported locally';toast('Project JSON downloaded')};
+$('#newBtn').onclick=()=>{if(!confirm('Start a new scene? Current scene objects will be cleared.'))return;objects.forEach(o=>root.remove(o));objects=[];character=vehicle=null;projectTitle='My Battle Game';$('#gameTitle').value=projectTitle;select(null);renderLeft()};
+$('#exportBtn').onclick=()=>{
+ const project=serialise();
+ const readme=`AYAAN 3D GAME STUDIO PROJECT\n\nProject: ${project.title}\n\nThis ZIP contains the project scene description (JSON) and a basic HTML preview shell.\nImported 3D model files must be included separately by the creator.\nThis is not an APK/EXE build. Use a game engine/build pipeline for native app packages.\n`;
+ const sceneJson=JSON.stringify(project,null,2);
+ const preview=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(project.title)}</title></head><body style="background:#101923;color:white;font:18px Arial;padding:30px"><h1>${escapeHtml(project.title)}</h1><p>Project export created with Ayaan 3D Game Studio.</p><p>Open scene.json in the studio to continue editing.</p></body></html>`;
+ const files=[['README.txt',readme],['scene.json',sceneJson],['preview.html',preview]];
+ const zip=storeZip(files);
+ download((projectTitle||'game').replace(/[^a-z0-9_-]/gi,'_')+'.zip',new Blob([zip],{type:'application/zip'}));toast('Project ZIP exported');
+};
+// Minimal ZIP writer (store/no compression)
+function crc32(data){let c=-1;for(let b of data){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^-1)>>>0}
+function storeZip(files){
+ const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
+ for(const [name,content] of files){let n=enc.encode(name),d=enc.encode(content),crc=crc32(d),lh=new Uint8Array(30+n.length),lv=new DataView(lh.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0,true);lv.setUint16(8,0,true);lv.setUint32(14,crc,true);lv.setUint32(18,d.length,true);lv.setUint32(22,d.length,true);lv.setUint16(26,n.length,true);lh.set(n,30);locals.push(lh,d);
+ let ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(10,0,true);cv.setUint32(16,crc,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);ch.set(n,46);centrals.push(ch);offset+=lh.length+d.length}
+ const centralSize=centrals.reduce((a,b)=>a+b.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);
+ const all=[...locals,...centrals,end],len=all.reduce((a,b)=>a+b.length,0),out=new Uint8Array(len);let p=0;for(let a of all){out.set(a,p);p+=a.length}return out
+}
+init();setTab('assets');
+</script>
+</body>
+</html>
