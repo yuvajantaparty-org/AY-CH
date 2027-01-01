@@ -2,248 +2,194 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ayaan 3D Game Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayaan 3D Coding Studio</title>
 <style>
-:root{--bg:#071019;--panel:#101d29;--panel2:#162636;--line:#26394a;--text:#eaf3fb;--muted:#91a6b8;--green:#21d38a;--blue:#46a8ff;--red:#ff657a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,Arial;overflow:hidden}
-button,input,select{font:inherit}button{border:1px solid var(--line);background:#1a2c3b;color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer}button:hover{border-color:var(--green)}button.primary{background:var(--green);border-color:var(--green);color:#04150e;font-weight:800}button.active{border-color:var(--green);background:#123b31}button:disabled{opacity:.45;cursor:not-allowed}
-.top{height:58px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#0b1620;border-bottom:1px solid var(--line)}
-.brand{font-weight:900;letter-spacing:.3px;white-space:nowrap}.brand span{color:var(--green)}.top .spacer{flex:1}.status{font-size:11px;color:var(--muted)}
-.app{height:calc(100dvh - 58px);display:grid;grid-template-columns:230px minmax(0,1fr) 245px}
-.side{background:var(--panel);padding:12px;overflow:auto;border-right:1px solid var(--line)}.right{border-right:0;border-left:1px solid var(--line)}
-h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:8px 0 12px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tabs button{text-align:left;font-size:12px;padding:10px 8px}
-.group{border-top:1px solid var(--line);padding:12px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.asset{min-height:68px;text-align:left;display:flex;flex-direction:column;gap:5px;justify-content:center}.asset b{font-size:12px}.asset small{font-size:10px;color:var(--muted)}
-.stage{position:relative;min-width:0;display:flex;flex-direction:column;background:#09131c}
-.toolbar{height:48px;display:flex;align-items:center;gap:7px;padding:7px 10px;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}
-.viewport{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 42%,#1c3440,#09131c 70%);overflow:hidden}
-#view{width:100%;height:100%;display:block;touch-action:none}
-.hint{position:absolute;left:12px;bottom:12px;padding:8px 10px;background:#08131bd9;border:1px solid #34505f;border-radius:8px;color:#c1d3df;font-size:11px;pointer-events:none}
-.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#050b12e8;z-index:4;padding:18px}
-.overlay.show{display:flex}.lobby{width:min(720px,100%);text-align:center;background:linear-gradient(145deg,#162d3a,#09131d);border:1px solid #426075;border-radius:18px;padding:20px;box-shadow:0 20px 80px #0009}
-.lobby h1{font-size:clamp(24px,5vw,44px);margin:0}.lobby p{color:var(--muted)}
-.bigstart{font-size:20px;padding:14px 42px;margin-top:12px}
-.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%;background:#08131c;color:var(--text);border:1px solid var(--line);padding:9px;border-radius:8px}
-.propname{font-weight:800;margin-bottom:6px}.muted{color:var(--muted);font-size:11px;line-height:1.5}.empty{color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:9px;font-size:12px}
-.itemrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-size:12px}
-.itemrow button{padding:5px 8px;font-size:11px}.bottom{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-#fileInput{display:none}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e9fff5;color:#062217;padding:10px 16px;border-radius:10px;font-weight:700;z-index:20;display:none;max-width:90%;text-align:center}
-@media(max-width:850px){.app{grid-template-columns:155px minmax(0,1fr)}.right{display:none}.side{padding:8px}.tabs{grid-template-columns:1fr}.brand{font-size:13px}.top{gap:6px;padding:0 8px}.top button{padding:7px;font-size:11px}.status{display:none}}
-@media(max-width:520px){.app{grid-template-columns:118px minmax(0,1fr)}.asset{padding:7px 5px}.toolbar button{padding:7px;font-size:11px}.side{padding:6px}.tabs button{font-size:10px}.top .hide-mobile{display:none}}
+:root{--bg:#071019;--panel:#101d29;--panel2:#172a39;--line:#294052;--text:#edf5fb;--muted:#9bb0c0;--green:#20d58a;--blue:#50aaff;--red:#ff687d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,Arial}
+button,input,select,textarea{font:inherit}button{background:#1b3040;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}button:hover{border-color:var(--green)}button.primary{background:var(--green);color:#04170e;border-color:var(--green);font-weight:800}
+header{height:58px;display:flex;align-items:center;gap:10px;padding:0 13px;background:#0b1620;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;white-space:nowrap}.brand span{color:var(--green)}.spacer{flex:1}.muted{color:var(--muted);font-size:11px}
+.layout{height:calc(100vh - 58px);display:grid;grid-template-columns:220px minmax(0,1fr) 260px}
+.panel{background:var(--panel);padding:12px;overflow:auto;border-right:1px solid var(--line)}.right{border-left:1px solid var(--line);border-right:0}
+h3{margin:8px 0 12px;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs button{text-align:left;font-size:12px;padding:9px 7px}
+.section{border-top:1px solid var(--line);padding:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.asset{text-align:left;min-height:58px}.asset b{display:block;font-size:12px}.asset small{font-size:10px;color:var(--muted)}
+.main{min-width:0;display:flex;flex-direction:column}.toolbar{display:flex;gap:7px;align-items:center;padding:8px;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}
+.workspace{flex:1;min-height:0;display:grid;grid-template-rows:minmax(210px,1fr) minmax(190px,43%)}
+.viewport{position:relative;min-height:0;background:#0a1620}canvas{width:100%;height:100%;display:block;touch-action:none}
+.viewhint{position:absolute;bottom:8px;left:8px;background:#071019d9;border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:10px;color:#c5d5df;pointer-events:none}
+.codearea{min-height:0;display:flex;flex-direction:column;background:#080f17;border-top:1px solid var(--line)}
+.codehead{display:flex;align-items:center;gap:7px;padding:7px 9px;background:#101d29;border-bottom:1px solid var(--line)}.codehead strong{font-size:12px}
+textarea#code{width:100%;height:100%;min-height:140px;resize:none;border:0;outline:0;background:#080f17;color:#c9f3d9;padding:12px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select{background:#08131c;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px;width:100%}
+.item{padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:6px}.item button{padding:5px 8px;font-size:11px}
+#files{display:none}.toast{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#eafff4;color:#062216;padding:10px 15px;border-radius:9px;z-index:10;font-weight:700;max-width:90%}
+@media(max-width:850px){.layout{grid-template-columns:145px minmax(0,1fr)}.right{display:none}.panel{padding:8px}.tabs{grid-template-columns:1fr}.brand{font-size:13px}}
+@media(max-width:520px){header{padding:0 7px;gap:5px}.brand{font-size:11px}header button{padding:7px;font-size:10px}.layout{grid-template-columns:112px minmax(0,1fr)}.panel{padding:5px}.tabs button{font-size:10px}.toolbar button{font-size:10px;padding:7px}.workspace{grid-template-rows:minmax(190px,1fr) minmax(220px,48%)}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand">AYAAN <span>3D</span> GAME STUDIO</div>
-  <span class="status" id="saveStatus">● Local project</span>
-  <div class="spacer"></div>
-  <button id="newBtn">New</button><button id="saveBtn">Save</button><button class="primary" id="exportBtn">Export ZIP</button>
+<header>
+ <div class="brand">AYAAN <span>3D</span> CODING STUDIO</div><span class="muted" id="status">● Local project</span><div class="spacer"></div>
+ <button id="new">New</button><button id="save">Save code</button><button class="primary" id="export">Export project</button>
 </header>
-<div class="app">
-  <aside class="side">
-    <h3>Studio tools</h3>
-    <div class="tabs">
-      <button class="active" data-tab="assets">＋ Add assets</button>
-      <button data-tab="scene">▦ Scene</button>
-      <button data-tab="character">♟ Character</button>
-      <button data-tab="vehicle">🚗 Vehicle</button>
-      <button data-tab="map">▤ Map</button>
-      <button data-tab="lobby">⌂ Lobby</button>
-    </div>
-    <div id="leftContent"></div>
-  </aside>
-  <main class="stage">
-    <div class="toolbar">
-      <button id="orbitBtn" class="active">Orbit</button>
-      <button id="resetView">Reset view</button>
-      <button id="playBtn" class="primary">▶ Play preview</button>
-      <button id="lobbyBtn">Lobby</button>
-      <button id="uploadBtn">＋ Upload 3D model</button>
-      <input id="fileInput" type="file" accept=".glb,.gltf,.obj,.stl,.png,.jpg,.jpeg">
-    </div>
-    <div class="viewport">
-      <canvas id="view"></canvas>
-      <div class="hint">Drag: rotate · Wheel/pinch: zoom · Tap object: select</div>
-      <div class="overlay" id="lobbyOverlay">
-        <div class="lobby">
-          <h1 id="lobbyTitle">MY BATTLE GAME</h1>
-          <p>YOUR GAME • YOUR WORLD • YOUR RULES</p>
-          <div style="font-size:64px;margin:12px">🧍 🚙</div>
-          <p id="lobbyInfo">Character and vehicle preview</p>
-          <button class="primary bigstart" id="startGame">▶ START</button>
-          <div class="bottom" style="justify-content:center"><button id="closeLobby">Back to editor</button></div>
-        </div>
-      </div>
-    </div>
-  </main>
-  <aside class="side right">
-    <h3>Inspector</h3>
-    <div id="inspector"><div class="empty">Select an object in the scene to edit its properties.</div></div>
-    <div class="group">
-      <h3>Project settings</h3>
-      <div class="field"><label>Game title</label><input id="gameTitle" value="My Battle Game" maxlength="40"></div>
-      <div class="field"><label>Graphics quality</label><select id="quality"><option>Balanced</option><option>High</option><option>Low (mobile)</option></select></div>
-      <p class="muted">Project files are kept on this device unless exported. This demo does not upload your files to a server.</p>
-    </div>
-  </aside>
+<div class="layout">
+ <aside class="panel">
+  <h3>Studio</h3>
+  <div class="tabs">
+   <button data-tab="code" class="active">⌨ Coding</button><button data-tab="assets">＋ Assets</button>
+   <button data-tab="create">✚ Create</button><button data-tab="files">▤ Files</button>
+  </div>
+  <div id="left">
+   <div class="section"><h3>Code first</h3><p class="muted">नीचे JavaScript लिखें और Run Code दबाएँ। Three.js उपलब्ध है।</p><button class="primary" id="runSide">▶ Run code</button></div>
+   <div class="section"><h3>Starter snippets</h3><button id="snippetCube">Add cube code</button><button id="snippetCar">Add car shape code</button></div>
+  </div>
+ </aside>
+ <main class="main">
+  <div class="toolbar">
+   <button class="primary" id="run">▶ Run code</button><button id="stop">↻ Reset scene</button><button id="upload">＋ Upload assets</button><button id="downloadCode">↓ Download JS</button>
+   <input id="files" type="file" multiple accept=".glb,.gltf,.obj,.stl,.png,.jpg,.jpeg,.webp,.mp3,.wav">
+  </div>
+  <div class="workspace">
+   <div class="viewport"><canvas id="view"></canvas><div class="viewhint">Drag to rotate · Scroll to zoom</div></div>
+   <div class="codearea">
+    <div class="codehead"><strong>game.js</strong><span class="muted">JavaScript + Three.js</span><div class="spacer"></div><span class="muted" id="runStatus">Ready</span></div>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+   </div>
+  </div>
+ </main>
+ <aside class="panel right">
+  <h3>Asset library</h3>
+  <p class="muted">अपने मॉडल और मीडिया फाइलें यहाँ जोड़ें। GLB/GLTF सबसे बेहतर है।</p>
+  <button class="primary" id="uploadRight">＋ Upload files</button>
+  <div id="assetList" class="section"><div class="muted">अभी कोई फाइल अपलोड नहीं हुई।</div></div>
+  <div class="section"><h3>Create objects</h3>
+   <div class="grid">
+    <button class="asset" data-create="box">▣ <b>Cube</b><small>3D box</small></button>
+    <button class="asset" data-create="sphere">● <b>Sphere</b><small>Ball</small></button>
+    <button class="asset" data-create="cylinder">◉ <b>Cylinder</b><small>Shape</small></button>
+    <button class="asset" data-create="plane">▱ <b>Ground</b><small>Floor</small></button>
+   </div>
+  </div>
+  <div class="section"><h3>Project</h3><div class="field"><label>Game title</label><input id="title" value="My 3D Game"></div><p class="muted">Code runs in this browser. Imported files are local and are not uploaded to a server.</p></div>
+  <div class="section"><h3>Console</h3><div id="console" class="muted">Ready. Errors appear here.</div></div>
+ </aside>
 </div>
 <div class="toast" id="toast"></div>
 <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-import { OBJLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/OBJLoader.js';
-import { STLLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/STLLoader.js';
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OBJLoader} from 'three/addons/loaders/OBJLoader.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+const $=s=>document.querySelector(s),canvas=$('#view');
+let scene,camera,renderer,world,raf,drag=null,yaw=.7,pitch=.35,dist=10,assets=[];
+const defaultCode=`// AYAAN 3D CODING STUDIO
+// Available: THREE, scene, camera, renderer, world
+// Write JavaScript here and press Run Code.
 
-const $=s=>document.querySelector(s), canvas=$('#view');
-let scene,camera,renderer,root,selected=null,objects=[],mode='assets',playing=false,vehicle=null,character=null;
-let yaw=.65,pitch=.32,distance=11,drag=null,projectTitle='My Battle Game';
-const loader=new GLTFLoader();
-function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0x263d36 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+world.add(ground);
+
+const grid = new THREE.GridHelper(40, 40, 0x55776a, 0x344c42);
+world.add(grid);
+
+// Example player placeholder. Replace with your own GLB model.
+const player = new THREE.Group();
+const body = new THREE.Mesh(
+  new THREE.CapsuleGeometry(0.38, 0.85, 6, 12),
+  new THREE.MeshStandardMaterial({ color: 0x1f9b72 })
+);
+body.position.y = 1.0;
+player.add(body);
+const head = new THREE.Mesh(
+  new THREE.SphereGeometry(0.25, 20, 16),
+  new THREE.MeshStandardMaterial({ color: 0xc99573 })
+);
+head.position.y = 1.72;
+player.add(head);
+world.add(player);
+
+// Add more objects, vehicles, map parts and game logic below.
+`;
+function toast(m){let t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 function init(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1721);scene.fog=new THREE.Fog(0x0b1721,24,65);
- camera=new THREE.PerspectiveCamera(55,1,.1,200);
- renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;
- scene.add(new THREE.HemisphereLight(0xcdeaff,0x344052,2));
- const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(7,12,6);sun.castShadow=true;scene.add(sun);
- root=new THREE.Group();scene.add(root);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0x263d36,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;root.add(ground);
- const grid=new THREE.GridHelper(80,40,0x55756a,0x365044);grid.position.y=.015;root.add(grid);
- addAsset('character');addAsset('car');addAsset('tree');addAsset('house');
- window.addEventListener('resize',resize);resize();animate();
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1721);scene.fog=new THREE.Fog(0x0b1721,35,90);
+ camera=new THREE.PerspectiveCamera(55,1,.1,300);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;
+ scene.add(new THREE.HemisphereLight(0xd7efff,0x344252,2));
+ const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(8,15,8);sun.castShadow=true;scene.add(sun);
+ world=new THREE.Group();scene.add(world);resize();window.addEventListener('resize',resize);animate();
+ $('#code').value=defaultCode;runCode();
 }
 function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
-function cameraUpdate(){camera.position.set(Math.sin(yaw)*Math.cos(pitch)*distance,Math.sin(pitch)*distance+2,Math.cos(yaw)*Math.cos(pitch)*distance);camera.lookAt(0,1,0)}
-function mat(color,rough=0.8,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
-function makeCharacter(){
- const g=new THREE.Group(),skin=mat(0xc88f6b),shirt=mat(0x1e6b56),pants=mat(0x202b3b),shoe=mat(0x111820);
- function box(w,h,d,m,x,y,z){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o}
- function sphere(r,m,x,y,z,sx=1,sy=1,sz=1){let o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o}
- box(.48,.72,.27,shirt,0,1.35,0);sphere(.23,skin,0,1.91,0,1,1.12,.95);
- box(.18,.7,.2,pants,-.15,.62,0);box(.18,.7,.2,pants,.15,.62,0);
- box(.2,.13,.31,shoe,-.15,.12,.04);box(.2,.13,.31,shoe,.15,.12,.04);
- box(.17,.65,.18,shirt,-.36,1.35,0);box(.17,.65,.18,shirt,.36,1.35,0);
- sphere(.045,skin,-.36,1.0,0);sphere(.045,skin,.36,1.0,0);
- // neck and simple facial details
- box(.13,.13,.13,skin,0,1.79,0);
- sphere(.025,mat(0x171717),-.08,1.94,.205);sphere(.025,mat(0x171717),.08,1.94,.205);
- return g;
+function updateCamera(){camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist+2,Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(0,1,0)}
+function animate(){raf=requestAnimationFrame(animate);updateCamera();renderer.render(scene,camera)}
+function clearWorld(){while(world.children.length){let o=world.children.pop();o.traverse?.(x=>{x.geometry?.dispose?.();if(x.material){if(Array.isArray(x.material))x.material.forEach(m=>m.dispose());else x.material.dispose()}})}}
+function runCode(){
+ clearWorld();$('#console').textContent='Running...';
+ try{
+  const userCode=$('#code').value;
+  const fn=new Function('THREE','scene','camera','renderer','world','assets','console',userCode);
+  fn(THREE,scene,camera,renderer,world,assets,console);
+  $('#runStatus').textContent='Code ran';$('#console').textContent='✓ Code executed successfully.';toast('Code executed');
+ }catch(e){$('#runStatus').textContent='Error';$('#console').textContent=e.name+': '+e.message;toast('Code error — console देखें')}
 }
-function makeCar(){
- const g=new THREE.Group(),body=mat(0x1685d4,.35,.45),glass=mat(0x142b3a,.2,.3),rubber=mat(0x101318);
- let b=new THREE.Mesh(new THREE.BoxGeometry(2.1,.55,3.6),body);b.position.y=.75;b.castShadow=true;g.add(b);
- let cabin=new THREE.Mesh(new THREE.BoxGeometry(1.65,.65,1.75),glass);cabin.position.set(0,1.3,-.15);cabin.castShadow=true;g.add(cabin);
- for(let x of [-1,1])for(let z of [-1.2,1.2]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,20),rubber);w.rotation.z=Math.PI/2;w.position.set(x, .43,z);w.castShadow=true;g.add(w)}
- return g;
-}
-function addAsset(type){
- let obj,name;
- if(type==='character'){obj=makeCharacter();name='Player Character';character=obj}
- else if(type==='car'){obj=makeCar();obj.position.set(3,0,1);name='Sports Car';vehicle=obj}
- else if(type==='tree'){obj=new THREE.Group();let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.22,1.5,10),mat(0x704629));trunk.position.y=.75;obj.add(trunk);let crown=new THREE.Mesh(new THREE.ConeGeometry(.9,2.2,10),mat(0x21824c));crown.position.y=2.35;obj.add(crown);name='Tree';obj.position.set(-3,0,-2)}
- else if(type==='house'){obj=new THREE.Group();let base=new THREE.Mesh(new THREE.BoxGeometry(3,2,3),mat(0xb8a17b));base.position.y=1;obj.add(base);let roof=new THREE.Mesh(new THREE.ConeGeometry(2.4,1.4,4),mat(0x743e35));roof.rotation.y=Math.PI/4;roof.position.y=2.7;obj.add(roof);name='House';obj.position.set(-4,0,3)}
- else if(type==='rock'){obj=new THREE.Mesh(new THREE.DodecahedronGeometry(.8,1),mat(0x69737b));obj.position.set(2,.5,-3);name='Rock'}
- else if(type==='crate'){obj=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),mat(0x9a6a32));obj.position.set(0,.5,-3);name='Crate'}
- else if(type==='weapon'){obj=new THREE.Group();let a=new THREE.Mesh(new THREE.BoxGeometry(.15,.15,1.1),mat(0x252d33));a.rotation.x=.1;obj.add(a);let grip=new THREE.Mesh(new THREE.BoxGeometry(.13,.35,.2),mat(0x65452e));grip.position.set(0,-.2,.25);obj.add(grip);obj.position.set(1,1.2,0);name='Game Prop'}
- if(!obj)return;
- obj.userData.name=name;obj.userData.type=type;obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});root.add(obj);objects.push(obj);select(obj);renderLeft();return obj;
-}
-function select(obj){selected=obj;$('#inspector').innerHTML='';if(!obj){$('#inspector').innerHTML='<div class="empty">Select an object in the scene to edit its properties.</div>';return}
- const d=document.createElement('div');d.innerHTML=`<div class="propname">${obj.userData.name||'Imported model'}</div><div class="field"><label>Position X</label><input id="px" type="number" step=".1" value="${obj.position.x.toFixed(1)}"></div><div class="field"><label>Position Z</label><input id="pz" type="number" step=".1" value="${obj.position.z.toFixed(1)}"></div><div class="field"><label>Scale</label><input id="sc" type="number" min=".1" max="8" step=".1" value="${obj.scale.x.toFixed(1)}"></div><div class="field"><label>Rotation Y</label><input id="rot" type="number" step="5" value="${THREE.MathUtils.radToDeg(obj.rotation.y).toFixed(0)}"></div><div class="bottom"><button id="duplicate">Duplicate</button><button id="delete" style="border-color:#814454">Delete</button></div>`;
- $('#inspector').append(d);
- for(const [id,fn] of [['px',v=>obj.position.x=v],['pz',v=>obj.position.z=v],['sc',v=>obj.scale.setScalar(Math.max(.1,v))],['rot',v=>obj.rotation.y=THREE.MathUtils.degToRad(v)]])$('#'+id).addEventListener('input',e=>{fn(Number(e.target.value));});
- $('#duplicate').onclick=()=>{const c=obj.clone(true);c.position.x+=1;c.userData={...obj.userData};root.add(c);objects.push(c);select(c);renderLeft()};
- $('#delete').onclick=()=>{root.remove(obj);objects=objects.filter(x=>x!==obj);if(obj===character)character=null;if(obj===vehicle)vehicle=null;select(null);renderLeft()};
- renderLeft();
-}
-function renderLeft(){
- const host=$('#leftContent');host.innerHTML='';
- const section=(title,html)=>{let s=document.createElement('div');s.className='group';s.innerHTML=`<h3>${title}</h3>${html}`;host.append(s)};
- if(mode==='assets'){
- section('Add to your world',`<div class="grid2"><button class="asset" data-add="character">🧍 <b>Character</b><small>Game player</small></button><button class="asset" data-add="car">🚙 <b>Vehicle</b><small>Driveable demo car</small></button><button class="asset" data-add="tree">🌲 <b>Tree</b><small>Environment</small></button><button class="asset" data-add="house">🏠 <b>House</b><small>Building</small></button><button class="asset" data-add="rock">🪨 <b>Rock</b><small>Prop</small></button><button class="asset" data-add="crate">📦 <b>Crate</b><small>Prop</small></button><button class="asset" data-add="weapon">🎮 <b>Weapon prop</b><small>Visual game asset</small></button></div>`);
- section('Import your own model',`<p class="muted">GLB/GLTF मॉडल अपलोड करें। OBJ और STL भी इम्पोर्ट हो सकते हैं। फोटो केवल reference image के रूप में उपलब्ध है, उससे अपने आप 3D मॉडल नहीं बनेगा।</p><button id="leftUpload">＋ Choose 3D file</button>`);
- }else if(mode==='scene'){
- section('Scene objects',objects.length?objects.map((o,i)=>`<div class="itemrow"><span>${o.userData.name||'Model '+(i+1)}</span><button data-select="${i}">Select</button></div>`).join(''):'<div class="empty">No objects</div>');
- section('Scene actions',`<button id="clearScene">Clear scene</button>`);
- }else if(mode==='character'){
- section('Character setup',`<p class="muted">डेमो कैरेक्टर को चुनें या अपना rigged GLB मॉडल अपलोड करें।</p><button id="addChar">＋ Add character</button><button id="uploadChar">Upload character model</button><div class="field"><label>Outfit colour</label><input type="color" id="charColor" value="#1e6b56"></div><p class="muted">Custom animations के लिए rigged model और compatible animation clips चाहिए।</p>`);
- }else if(mode==='vehicle'){
- section('Vehicle setup',`<button id="addCar">＋ Add vehicle</button><button id="uploadCar">Upload vehicle model</button><div class="field"><label>Vehicle body colour</label><input type="color" id="carColor" value="#1685d4"></div><p class="muted">इस prototype में गाड़ी 3D prop है; full driving physics अगली development stage में जोड़ी जाएगी।</p>`);
- }else if(mode==='map'){
- section('Map builder',`<button id="addTree">＋ Tree</button><button id="addHouse">＋ House</button><button id="addRock">＋ Rock</button><div class="field"><label>Ground colour</label><input type="color" id="groundColor" value="#263d36"></div><p class="muted">ऑब्जेक्ट चुनकर Inspector में position और scale बदलें।</p>`);
- }else if(mode==='lobby'){
- section('Lobby settings',`<div class="field"><label>Lobby title</label><input id="lobbyName" value="${escapeHtml(projectTitle)}"></div><button id="showLobby">Open lobby preview</button><p class="muted">Lobby preview में आपके गेम का नाम और Start बटन दिखेगा।</p>`);
- }
- host.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addAsset(b.dataset.add));
- host.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>select(objects[+b.dataset.select]));
- const bind=(id,fn)=>{const el=$('#'+id);if(el)el.onclick=fn};
- bind('leftUpload',()=>$('#fileInput').click());bind('addChar',()=>addAsset('character'));bind('uploadChar',()=>$('#fileInput').click());
- bind('addCar',()=>addAsset('car'));bind('uploadCar',()=>$('#fileInput').click());
- bind('addTree',()=>addAsset('tree'));bind('addHouse',()=>addAsset('house'));bind('addRock',()=>addAsset('rock'));
- bind('clearScene',()=>{objects.forEach(o=>root.remove(o));objects=[];character=vehicle=null;select(null);renderLeft()});
- bind('showLobby',openLobby);
- const cc=$('#charColor');if(cc)cc.oninput=()=>{if(character)character.traverse(o=>{if(o.isMesh&&o.material.color&&o.geometry.type==='BoxGeometry')o.material.color.set(cc.value)})};
- const vc=$('#carColor');if(vc)vc.oninput=()=>{if(vehicle)vehicle.traverse(o=>{if(o.isMesh&&o.material.color&&o.material.metalness>.1)o.material.color.set(vc.value)})};
- const gc=$('#groundColor');if(gc)gc.oninput=()=>root.children[0].material.color.set(gc.value);
- const ln=$('#lobbyName');if(ln)ln.oninput=()=>{projectTitle=ln.value;$('#gameTitle').value=ln.value};
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function setTab(t){mode=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));renderLeft()}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-function openLobby(){projectTitle=$('#gameTitle').value||'My Battle Game';$('#lobbyTitle').textContent=projectTitle.toUpperCase();$('#lobbyInfo').textContent=`${objects.length} scene objects · Character ${character?'ready':'not added'} · Vehicle ${vehicle?'ready':'not added'}`;$('#lobbyOverlay').classList.add('show')}
-$('#lobbyBtn').onclick=openLobby;$('#closeLobby').onclick=()=>$('#lobbyOverlay').classList.remove('show');$('#startGame').onclick=()=>{playing=true;$('#lobbyOverlay').classList.remove('show');toast('Preview started — use drag to look around')};
-$('#playBtn').onclick=()=>{playing=!playing;$('#playBtn').textContent=playing?'■ Stop preview':'▶ Play preview';toast(playing?'Preview mode started':'Preview stopped')};
-$('#gameTitle').oninput=e=>projectTitle=e.target.value;
-$('#resetView').onclick=()=>{yaw=.65;pitch=.32;distance=11;cameraUpdate()};
-$('#orbitBtn').onclick=()=>toast('Orbit camera is active');
+$('#run').onclick=runCode;$('#runSide').onclick=runCode;
+$('#stop').onclick=()=>{clearWorld();$('#console').textContent='Scene reset. Run your code again.';toast('Scene reset')};
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;yaw-=dx*.008;pitch=Math.max(-.1,Math.min(1.2,pitch+dy*.006));drag={x:e.clientX,y:e.clientY};cameraUpdate()});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;yaw-=dx*.008;pitch=Math.max(-.15,Math.min(1.25,pitch+dy*.006));drag={x:e.clientX,y:e.clientY};updateCamera()});
 canvas.addEventListener('pointerup',()=>drag=null);
-canvas.addEventListener('wheel',e=>{distance=Math.max(4,Math.min(35,distance+e.deltaY*.012));cameraUpdate()},{passive:true});
-function animate(){requestAnimationFrame(animate);cameraUpdate();renderer.render(scene,camera)}
-function loadModel(file){
- const url=URL.createObjectURL(file),ext=file.name.split('.').pop().toLowerCase();
- const done=obj=>{obj.position.set(0,0,0);obj.userData.name=file.name;obj.userData.type='imported';let box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),max=Math.max(size.x,size.y,size.z);if(max>0)obj.scale.multiplyScalar(3/max);box.setFromObject(obj);obj.position.y-=box.min.y;obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material)o.material.side=THREE.DoubleSide}});root.add(obj);objects.push(obj);select(obj);toast('3D model imported: '+file.name);setTab('scene');URL.revokeObjectURL(url)};
- if(ext==='glb'||ext==='gltf')loader.load(url,g=>done(g.scene),undefined,e=>toast('Model load failed'));
- else if(ext==='obj')new OBJLoader().load(url,done,undefined,()=>toast('OBJ load failed'));
- else if(ext==='stl')new STLLoader().load(url,g=>{let m=new THREE.Mesh(g,mat(0x9baab4));done(m)},undefined,()=>toast('STL load failed'));
- else if(['png','jpg','jpeg'].includes(ext))toast('Image selected as reference only. It cannot automatically become a 3D character.');
- else toast('Unsupported file type');
+canvas.addEventListener('wheel',e=>{dist=Math.max(3,Math.min(50,dist+e.deltaY*.012))},{passive:true});
+function insertCode(s){let t=$('#code'),a=t.selectionStart,b=t.selectionEnd;t.setRangeText('\\n'+s+'\\n',a,b,'end');t.focus()}
+$('#snippetCube').onclick=()=>insertCode(`const cube = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshStandardMaterial({color:0x28a8ff}));\ncube.position.set(2,0.5,0);\nworld.add(cube);`);
+$('#snippetCar').onclick=()=>insertCode(`const car = new THREE.Group();\nconst body = new THREE.Mesh(new THREE.BoxGeometry(2,0.6,3.5),new THREE.MeshStandardMaterial({color:0x1685d4})); body.position.y=0.7; car.add(body);\nconst cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5,0.6,1.7),new THREE.MeshStandardMaterial({color:0x243b4b})); cabin.position.set(0,1.25,-0.2); car.add(cabin);\nworld.add(car);`);
+function addPrimitive(type){
+ let geo, y=0, color=0x38a9ff;
+ if(type==='box'){geo=new THREE.BoxGeometry(1.5,1.5,1.5);y=.75}
+ if(type==='sphere'){geo=new THREE.SphereGeometry(.8,24,18);y=.8}
+ if(type==='cylinder'){geo=new THREE.CylinderGeometry(.6,.6,1.5,24);y=.75}
+ if(type==='plane'){geo=new THREE.PlaneGeometry(8,8);y=0}
+ const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.7}));mesh.position.set((Math.random()-.5)*3,y,(Math.random()-.5)*3);if(type==='plane')mesh.rotation.x=-Math.PI/2;mesh.castShadow=true;world.add(mesh);
+ insertCode(`// Created ${type}. Add this object in your own code:\nconst object = new THREE.Mesh(new THREE.${type==='box'?'BoxGeometry(1.5,1.5,1.5)':type==='sphere'?'SphereGeometry(0.8,24,18)':type==='cylinder'?'CylinderGeometry(0.6,0.6,1.5,24)':'PlaneGeometry(8,8)'}, new THREE.MeshStandardMaterial({color:0x38a9ff}));\n${type==='plane'?'object.rotation.x = -Math.PI / 2;':'object.position.y = '+y+';'}\nworld.add(object);`);
+ toast(type+' created in preview; matching code added');
 }
-$('#uploadBtn').onclick=()=>$('#fileInput').click();
-$('#fileInput').onchange=e=>{const f=e.target.files[0];if(f)loadModel(f);e.target.value=''};
-function serialise(){return {format:'Ayaan 3D Game Studio Project',version:1,title:projectTitle,objects:objects.map(o=>({name:o.userData.name,type:o.userData.type,position:o.position.toArray(),rotation:o.rotation.toArray(),scale:o.scale.toArray()})),note:'Imported model binary files are not embedded in this simple project JSON. Keep original GLB/GLTF files with the project.'}}
-function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
-$('#saveBtn').onclick=()=>{download((projectTitle||'game').replace(/[^a-z0-9_-]/gi,'_')+'.json',new Blob([JSON.stringify(serialise(),null,2)],{type:'application/json'}));$('#saveStatus').textContent='● Exported locally';toast('Project JSON downloaded')};
-$('#newBtn').onclick=()=>{if(!confirm('Start a new scene? Current scene objects will be cleared.'))return;objects.forEach(o=>root.remove(o));objects=[];character=vehicle=null;projectTitle='My Battle Game';$('#gameTitle').value=projectTitle;select(null);renderLeft()};
-$('#exportBtn').onclick=()=>{
- const project=serialise();
- const readme=`AYAAN 3D GAME STUDIO PROJECT\n\nProject: ${project.title}\n\nThis ZIP contains the project scene description (JSON) and a basic HTML preview shell.\nImported 3D model files must be included separately by the creator.\nThis is not an APK/EXE build. Use a game engine/build pipeline for native app packages.\n`;
- const sceneJson=JSON.stringify(project,null,2);
- const preview=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(project.title)}</title></head><body style="background:#101923;color:white;font:18px Arial;padding:30px"><h1>${escapeHtml(project.title)}</h1><p>Project export created with Ayaan 3D Game Studio.</p><p>Open scene.json in the studio to continue editing.</p></body></html>`;
- const files=[['README.txt',readme],['scene.json',sceneJson],['preview.html',preview]];
- const zip=storeZip(files);
- download((projectTitle||'game').replace(/[^a-z0-9_-]/gi,'_')+'.zip',new Blob([zip],{type:'application/zip'}));toast('Project ZIP exported');
+document.querySelectorAll('[data-create]').forEach(b=>b.onclick=()=>addPrimitive(b.dataset.create));
+function addAssetFile(file){
+ const url=URL.createObjectURL(file),ext=file.name.split('.').pop().toLowerCase();assets.push({name:file.name,type:ext,url,file});
+ renderAssets();
+ if(['glb','gltf'].includes(ext))new GLTFLoader().load(url,g=>{const model=g.scene;model.position.set(0,0,0);world.add(model);insertCode(`// Imported model: ${file.name}\n// Keep this model file alongside your project and load it with GLTFLoader.`);toast('3D model added to preview')},undefined,e=>{$('#console').textContent='GLB/GLTF load error: '+e.message});
+ else if(ext==='obj')new OBJLoader().load(url,o=>{world.add(o);toast('OBJ model added')},undefined,()=>toast('OBJ load failed'));
+ else if(ext==='stl')new STLLoader().load(url,g=>{let m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x9caeba}));world.add(m);toast('STL model added')},undefined,()=>toast('STL load failed'));
+ else if(['png','jpg','jpeg','webp'].includes(ext))toast('Image uploaded as a texture/reference asset. Apply it in your code.');
+ else toast('File added to asset library');
+}
+$('#upload').onclick=()=>$('#files').click();$('#uploadRight').onclick=()=>$('#files').click();
+$('#files').onchange=e=>{[...e.target.files].forEach(addAssetFile);e.target.value=''};
+function renderAssets(){let host=$('#assetList');host.innerHTML='';if(!assets.length){host.innerHTML='<div class="muted">अभी कोई फाइल अपलोड नहीं हुई।</div>';return}assets.forEach((a,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<span>${a.name}</span><button data-i="${i}">Remove</button>`;d.querySelector('button').onclick=()=>{assets.splice(i,1);renderAssets()};host.append(d)})}
+$('#save').onclick=()=>{download('game.js',$('#code').value,'text/javascript');toast('Code downloaded')};
+$('#downloadCode').onclick=()=>$('#save').click();
+$('#new').onclick=()=>{if(confirm('Clear code and start a new project?')){$('#code').value=defaultCode;runCode()}};
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('#export').onclick=()=>{
+ const title=($('#title').value||'my-3d-game').replace(/[^a-z0-9_-]/gi,'_');
+ const readme=`AYAAN 3D CODING STUDIO\nProject: ${$('#title').value}\n\nFiles:\n- index.html: this editor\n- game.js: your source code\n\nTo run, open index.html with internet access. Three.js is loaded from jsDelivr.\nPlace imported model files in an assets folder and update your game.js to load them.\nThis export is a source project, not an APK or PC executable.`;
+ const zip=zipStore([['README.txt',readme],['game.js',$('#code').value],['index.html',document.documentElement.outerHTML]]);
+ download(title+'.zip',zip,'application/zip');toast('Project ZIP downloaded');
 };
-// Minimal ZIP writer (store/no compression)
-function crc32(data){let c=-1;for(let b of data){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^-1)>>>0}
-function storeZip(files){
- const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
- for(const [name,content] of files){let n=enc.encode(name),d=enc.encode(content),crc=crc32(d),lh=new Uint8Array(30+n.length),lv=new DataView(lh.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0,true);lv.setUint16(8,0,true);lv.setUint32(14,crc,true);lv.setUint32(18,d.length,true);lv.setUint32(22,d.length,true);lv.setUint16(26,n.length,true);lh.set(n,30);locals.push(lh,d);
- let ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(10,0,true);cv.setUint32(16,crc,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);ch.set(n,46);centrals.push(ch);offset+=lh.length+d.length}
- const centralSize=centrals.reduce((a,b)=>a+b.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);
- const all=[...locals,...centrals,end],len=all.reduce((a,b)=>a+b.length,0),out=new Uint8Array(len);let p=0;for(let a of all){out.set(a,p);p+=a.length}return out
-}
-init();setTab('assets');
+function crc32(data){let c=-1;for(const b of data){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^-1)>>>0}
+function zipStore(files){const enc=new TextEncoder(),local=[],central=[];let offset=0;for(const [name,text] of files){let n=enc.encode(name),d=enc.encode(text),crc=crc32(d),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,crc,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);h.set(n,30);local.push(h,d);let ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint32(16,crc,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);ch.set(n,46);central.push(ch);offset+=h.length+d.length}let cs=central.reduce((s,x)=>s+x.length,0),end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,cs,true);v.setUint32(16,offset,true);let all=[...local,...central,end],out=new Uint8Array(all.reduce((s,x)=>s+x.length,0)),p=0;for(let x of all){out.set(x,p);p+=x.length}return out}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='files')toast('Uploaded assets are listed in the right panel');if(b.dataset.tab==='assets')$('#uploadRight').click();if(b.dataset.tab==='create')toast('Use Create objects on the right');if(b.dataset.tab==='code')$('#code').focus()});
+init();
 </script>
 </body>
 </html>
